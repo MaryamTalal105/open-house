@@ -11,6 +11,7 @@ const session = require('express-session')
 const { MongoStore } = require("connect-mongo")
 const isSignedIn = require('./middleware/is-signed-in')
 const authCtrl = require('./controllers/auth')
+const listingsCtrl = require('./controllers/listings')
 const passUserToView = require('./middleware/pass-user-to-view')
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -45,9 +46,12 @@ app.get('/auth/sign-in',authCtrl.showSignInForm)
 app.post('/auth/sign-in',authCtrl.signIn)
 app.delete('/auth/sign-out',authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+app.get('/listings',listingsCtrl.index)
+app.get('/listings/new', listingsCtrl.showNewForm)
 app.get('/*splat',(req, res) => {
   res.render('error.ejs', {message: '404 Page Not Found'})
 })
+
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
