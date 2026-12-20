@@ -45,6 +45,9 @@ app.get('/auth/sign-in',authCtrl.showSignInForm)
 app.post('/auth/sign-in',authCtrl.signIn)
 app.delete('/auth/sign-out',authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+app.get('/*splat',(req, res) => {
+  res.render('error.ejs', {message: '404 Page Not Found'})
+})
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

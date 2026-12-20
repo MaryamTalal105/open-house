@@ -3,10 +3,10 @@
 /* Color palette */
 
 html {
-    --primary: #005f73;
-    --secondary: #001219;
-    --accent: #ee9b00;
-    --background: #f7f8f5;
+    --primary: #3c573b;
+    --secondary: #233524;
+    --accent: #e9c46a;
+    --background: #f4f5ed;
     --surface: #ffffff;
     --text: #001219;
     --border: #d4ded9;
@@ -119,4 +119,11 @@ button:hover, .button:hover {
 nav button {
     background: var(--surface);
     color: var(--primary);
+}
+
+.alert {
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 1rem;
+    border-radius: 0.5rem;
 }
